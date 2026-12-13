@@ -64,7 +64,7 @@ export default function PhoneCamera() {
         const peer = new Peer('web-sender', {
             host: 'camweb-backend.onrender.com',
             port: 443,
-            path: '/',
+            path: '/peerjs',
             secure: true,
         });
 

@@ -1,26 +1,29 @@
-import express from 'express';
-import cors from 'cors';
 import { createServer } from 'http';
 import { ExpressPeerServer } from 'peer';
+import express from 'express';
+import cors from 'cors';
 
 const app = express();
 app.use(cors());
 
-// Create HTTP server
-const server = createServer(app);
-
-// Setup PeerJS
-const peerServer = ExpressPeerServer(server, {
-    debug: true,
-    path: '/peerjs'
+// Simple health check route
+app.get('/', (req, res) => {
+    res.send('Backend is running!');
 });
 
+const server = createServer(app);
+
+// Setup PeerJS Server on the root path
+const peerServer = ExpressPeerServer(server, {
+    debug: true
+});
+
+// Mount PeerJS on the /peerjs path
 app.use('/peerjs', peerServer);
 
-// Render provides the PORT variable
+// IMPORTANT: Render requires the port to be read from the environment
 const PORT = process.env.PORT || 5000;
 
-// IMPORTANT: Listen on 0.0.0.0 for Render
 server.listen(PORT, '0.0.0.0', () => {
-    console.log(`PeerJS server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });

@@ -11,7 +11,7 @@ export default function WebReceiver() {
         const peer = new Peer({
             host: 'camweb-backend.onrender.com',
             port: 443,
-            path: '/',
+            path: '/peerjs',
             secure: true
         });
 
