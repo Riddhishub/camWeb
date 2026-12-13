@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom'; // <-- IMPORT ADDED
+import { useLocation } from 'react-router-dom';
 import Peer from 'peerjs';
 import './Sender.css';
 
@@ -71,19 +71,27 @@ export default function PhoneCamera() {
         else document.documentElement.removeAttribute('data-theme');
     }, [isDark]);
 
-    // --- MODAL & NAVIGATION LOGIC ---
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    // --- MODAL STATE ---
+    const [isModalOpen, setIsModalOpen] = useState(false); // Semester/Subject navigator
+    const [isSubjectsModalOpen, setIsSubjectsModalOpen] = useState(false); // ALL subjects list
     const [isPdfOpen, setIsPdfOpen] = useState(false);
     const [selectedSemester, setSelectedSemester] = useState(null);
     const [activePdfUrl, setActivePdfUrl] = useState('');
     const [noDataMessage, setNoDataMessage] = useState(false);
 
-    // --- NEW LOGIC: Auto-open modal if URL has #study-materials ---
+    // --- URL HASH ROUTING LOGIC ---
     const location = useLocation();
     useEffect(() => {
         if (location.hash === '#study-materials') {
             setIsModalOpen(true);
-            setSelectedSemester(null); // Ensure it shows the semester list first
+            setIsSubjectsModalOpen(false);
+            setSelectedSemester(null);
+        } else if (location.hash === '#subjects') {
+            setIsSubjectsModalOpen(true);
+            setIsModalOpen(false);
+        } else {
+            setIsModalOpen(false);
+            setIsSubjectsModalOpen(false);
         }
     }, [location]);
 
@@ -91,15 +99,17 @@ export default function PhoneCamera() {
         setSelectedSemester(semester);
         setNoDataMessage(false);
     };
+
     const handleSubjectClick = (pdfUrl) => {
         if (pdfUrl) { setActivePdfUrl(pdfUrl); setIsPdfOpen(true); }
         else { setNoDataMessage(true); }
     };
-    const closeSemesterModal = () => {
+
+    const closeModals = () => {
         setIsModalOpen(false);
+        setIsSubjectsModalOpen(false);
         setSelectedSemester(null);
         setNoDataMessage(false);
-        // Clear the hash from the URL when closing
         window.history.replaceState(null, '', window.location.pathname);
     };
 
@@ -125,8 +135,8 @@ export default function PhoneCamera() {
                 <div className="nav-links">
                     <a href="#" className="active">Home</a>
                     <a href="#">PYQs</a>
-                    <a href="#study-materials">Study Materials</a> {/* <-- CHANGED THIS LINK */}
-                    <a href="#">Subjects</a>
+                    <a href="#study-materials">Study Materials</a>
+                    <a href="#subjects">Subjects</a> {/* <-- CHANGED THIS LINK */}
                     <a href="#">Community</a>
                 </div>
                 <button className="theme-toggle" onClick={() => setIsDark(!isDark)}>
@@ -134,7 +144,7 @@ export default function PhoneCamera() {
                 </button>
             </nav>
 
-            {/* MAIN CONTENT ... (Rest of your hero section, cards, footer etc goes here) */}
+            {/* MAIN CONTENT (Unchanged UI) */}
             <main className="main-content">
                 <section className="hero-banner">
                     <div className="hero-content">
@@ -179,13 +189,13 @@ export default function PhoneCamera() {
                 </footer>
             </main>
 
-            {/* MODAL 1: SEMESTER & SUBJECT BROWSER */}
+            {/* MODAL 1: SEMESTER & SUBJECT BROWSER (Triggered by Study Materials) */}
             {isModalOpen && (
-                <div className="modal-overlay" onClick={closeSemesterModal}>
+                <div className="modal-overlay" onClick={closeModals}>
                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                         <div className="modal-header">
                             <h2>{selectedSemester ? selectedSemester.name : 'Select a Semester'}</h2>
-                            <button className="close-btn" onClick={closeSemesterModal}>✕</button>
+                            <button className="close-btn" onClick={closeModals}>✕</button>
                         </div>
                         <div className="modal-body">
                             {!selectedSemester ? (
@@ -208,6 +218,39 @@ export default function PhoneCamera() {
                                     )}
                                 </div>
                             )}
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* MODAL 3: ALL SUBJECTS LIST (Triggered by Subjects Nav Link) */}
+            {isSubjectsModalOpen && (
+                <div className="modal-overlay" onClick={closeModals}>
+                    <div className="modal-content" style={{ maxWidth: '800px' }} onClick={(e) => e.stopPropagation()}>
+                        <div className="modal-header">
+                            <h2>All Subjects (Semester-wise)</h2>
+                            <button className="close-btn" onClick={closeModals}>✕</button>
+                        </div>
+                        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                            {semestersData.map((sem) => (
+                                <div key={sem.id} className="all-subjects-group">
+                                    <h3 style={{ marginBottom: '10px', color: '#4f46e5', borderBottom: '2px solid #e2e8f0', paddingBottom: '5px' }}>{sem.name}</h3>
+                                    <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                                        {sem.subjects.map((sub, idx) => (
+                                            <li
+                                                key={idx}
+                                                onClick={() => handleSubjectClick(sub.pdfUrl)}
+                                                style={{ background: 'var(--bg-color)', padding: '10px 15px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: sub.pdfUrl ? 'pointer' : 'default', border: '1px solid var(--border-color)' }}
+                                            >
+                                                <span>📄 {sub.name}</span>
+                                                <span style={{ fontSize: '12px', color: sub.pdfUrl ? '#22c55e' : '#94a3b8', fontWeight: '600' }}>
+                                                    {sub.pdfUrl ? 'PDF' : 'N/A'}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>
