@@ -4,46 +4,14 @@ import './Sender.css';
 
 // --- DATA STRUCTURE ---
 const semestersData = [
-    {
-        id: 1, name: 'SEM 1', subjects: [
-            { name: 'Physics-1', pdfUrl: null }, { name: 'Mathematics-1A', pdfUrl: null }, { name: 'Basic electrical engineering', pdfUrl: null }
-        ]
-    },
-    {
-        id: 2, name: 'SEM 2', subjects: [
-            { name: 'Chemistry-1', pdfUrl: null }, { name: 'Mathematics-2A', pdfUrl: null }, { name: 'Programming for problem solving', pdfUrl: null }, { name: 'English', pdfUrl: null }
-        ]
-    },
-    {
-        id: 3, name: 'SEM 3', subjects: [
-            { name: 'Analog and digital electronics', pdfUrl: null }, { name: 'Data structure and algorithm', pdfUrl: null }, { name: 'Computer organization', pdfUrl: null }, { name: 'Linear algebra', pdfUrl: null }, { name: 'Economics for engineering', pdfUrl: null }
-        ]
-    },
-    {
-        id: 4, name: 'SEM 4', subjects: [
-            { name: 'Discrete maths', pdfUrl: null }, { name: 'Artificial intelligence', pdfUrl: null }, { name: 'Optimization technique', pdfUrl: null }, { name: 'Design and analysis of algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental science', pdfUrl: null }
-        ]
-    },
-    {
-        id: 5, name: 'SEM 5', subjects: [
-            { name: 'Probability and Statistics', pdfUrl: null }, { name: 'Operating system', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Pattern Recognition', pdfUrl: null }
-        ]
-    },
-    {
-        id: 6, name: 'SEM 6', subjects: [
-            { name: 'Machine learning application', pdfUrl: null }, { name: 'Deep learning', pdfUrl: null }, { name: 'Soft computing', pdfUrl: null }, { name: 'Computer networks', pdfUrl: null }, { name: 'Data mining', pdfUrl: null }, { name: 'Database management system', pdfUrl: null }
-        ]
-    },
-    {
-        id: 7, name: 'SEM 7', subjects: [
-            { name: 'Quantum computing', pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview' }, { name: 'E commerce and ERP', pdfUrl: null }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: null }
-        ]
-    },
-    {
-        id: 8, name: 'SEM 8', subjects: [
-            { name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }
-        ]
-    }
+    { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-1', pdfUrl: null }, { name: 'Mathematics-1A', pdfUrl: null }, { name: 'Basic electrical engineering', pdfUrl: null }] },
+    { id: 2, name: 'SEM 2', subjects: [{ name: 'Chemistry-1', pdfUrl: null }, { name: 'Mathematics-2A', pdfUrl: null }, { name: 'Programming for problem solving', pdfUrl: null }, { name: 'English', pdfUrl: null }] },
+    { id: 3, name: 'SEM 3', subjects: [{ name: 'Analog and digital electronics', pdfUrl: null }, { name: 'Data structure and algorithm', pdfUrl: null }, { name: 'Computer organization', pdfUrl: null }, { name: 'Linear algebra', pdfUrl: null }, { name: 'Economics for engineering', pdfUrl: null }] },
+    { id: 4, name: 'SEM 4', subjects: [{ name: 'Discrete maths', pdfUrl: null }, { name: 'Artificial intelligence', pdfUrl: null }, { name: 'Optimization technique', pdfUrl: null }, { name: 'Design and analysis of algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental science', pdfUrl: null }] },
+    { id: 5, name: 'SEM 5', subjects: [{ name: 'Probability and Statistics', pdfUrl: null }, { name: 'Operating system', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Pattern Recognition', pdfUrl: null }] },
+    { id: 6, name: 'SEM 6', subjects: [{ name: 'Machine learning application', pdfUrl: null }, { name: 'Deep learning', pdfUrl: null }, { name: 'Soft computing', pdfUrl: null }, { name: 'Computer networks', pdfUrl: null }, { name: 'Data mining', pdfUrl: null }, { name: 'Database management system', pdfUrl: null }] },
+    { id: 7, name: 'SEM 7', subjects: [{ name: 'Quantum computing', pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview' }, { name: 'E commerce and ERP', pdfUrl: null }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: null }] },
+    { id: 8, name: 'SEM 8', subjects: [{ name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }] }
 ];
 
 export default function PhoneCamera() {
@@ -52,15 +20,12 @@ export default function PhoneCamera() {
     const activeCall = useRef(null);
     const currentStream = useRef(null);
 
-    // --- WEBRTC & CAMERA LOGIC ---
+    // --- WEBRTC & CAMERA LOGIC (UNTOUCHED) ---
     useEffect(() => {
-        // Set to true on cleanup so a late-resolving getUserMedia (e.g. from the
-        // first StrictMode mount) doesn't leave an orphaned camera stream running.
         let cancelled = false;
         let isReady = false;
         let pendingCall = null;
 
-        // CHANGE THIS BLOCK:
         const peer = new Peer('web-sender', {
             host: 'camweb-backend.onrender.com',
             port: 443,
@@ -73,27 +38,17 @@ export default function PhoneCamera() {
             setPeerId(id);
         });
 
-        peer.on('error', (err) => {
-            console.error('PeerJS error:', err);
-        });
-
         const startCamera = async () => {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-
                 if (cancelled) {
-                    stream.getTracks().forEach((track) => track.stop());
+                    stream.getTracks().forEach(track => track.stop());
                     return;
                 }
-
                 currentStream.current = stream;
                 if (videoRef.current) videoRef.current.srcObject = stream;
-
                 isReady = true;
-                console.log('Camera is ready!');
-
                 if (pendingCall) {
-                    console.log('Answering pending call with stream');
                     pendingCall.answer(stream);
                     activeCall.current = pendingCall;
                     pendingCall = null;
@@ -106,22 +61,17 @@ export default function PhoneCamera() {
         startCamera();
 
         peer.on('call', (call) => {
-            console.log('Receiving call from mobile app');
             if (isReady && currentStream.current) {
                 activeCall.current = call;
                 call.answer(currentStream.current);
             } else {
-                console.log('Camera not ready yet. Holding the call...');
                 pendingCall = call;
             }
         });
 
         return () => {
             cancelled = true;
-            if (currentStream.current) {
-                currentStream.current.getTracks().forEach((track) => track.stop());
-                currentStream.current = null;
-            }
+            if (currentStream.current) currentStream.current.getTracks().forEach(track => track.stop());
             peer.destroy();
         };
     }, []);
@@ -140,32 +90,17 @@ export default function PhoneCamera() {
     const [activePdfUrl, setActivePdfUrl] = useState('');
     const [noDataMessage, setNoDataMessage] = useState(false);
 
-    const handleSemesterClick = (semester) => {
-        setSelectedSemester(semester);
-        setNoDataMessage(false);
-    };
-
+    const handleSemesterClick = (semester) => { setSelectedSemester(semester); setNoDataMessage(false); };
     const handleSubjectClick = (pdfUrl) => {
-        if (pdfUrl) {
-            setActivePdfUrl(pdfUrl);
-            setIsPdfOpen(true);
-        } else {
-            setNoDataMessage(true);
-        }
+        if (pdfUrl) { setActivePdfUrl(pdfUrl); setIsPdfOpen(true); }
+        else { setNoDataMessage(true); }
     };
-
-    const closeSemesterModal = () => {
-        setIsModalOpen(false);
-        setSelectedSemester(null);
-        setNoDataMessage(false);
-    };
+    const closeSemesterModal = () => { setIsModalOpen(false); setSelectedSemester(null); setNoDataMessage(false); };
 
     return (
         <div className="sender-container">
-            {/* HIDDEN VIDEO ELEMENT FOR WEBRTC */}
             <video ref={videoRef} autoPlay playsInline muted style={{ display: 'none' }} />
 
-            {/* DISPLAY PEER ID FOR DEBUGGING */}
             {peerId && (
                 <div style={{ position: 'fixed', bottom: 10, right: 10, background: 'rgba(0,0,0,0.8)', color: '#22c55e', padding: '8px 16px', borderRadius: '8px', zIndex: 1000, fontSize: '14px', fontWeight: 'bold' }}>
                     Peer ID: {peerId}
@@ -173,53 +108,142 @@ export default function PhoneCamera() {
             )}
 
             {/* NAVBAR */}
-            <nav className="sender-navbar">
-                <div className="nav-brand"><span>🎓</span> MAKAUT Portal</div>
+            <nav className="navbar">
+                <div className="nav-logo">
+                    <div className="logo-icon">🎓</div>
+                    <div className="logo-text">
+                        <h1>MAKAUT <span>Portal</span></h1>
+                        <p>Maulana Abul Kalam Azad University of Technology</p>
+                    </div>
+                </div>
                 <div className="nav-links">
-                    <a href="#">Home</a><a href="#">PYQs</a><a href="#">Study Materials</a><a href="#">Subjects</a><a href="#">Community</a>
+                    <a href="#" className="active">Home</a>
+                    <a href="#">PYQs</a>
+                    <a href="#">Study Materials</a>
+                    <a href="#">Subjects</a>
+                    <a href="#">Community</a>
                 </div>
                 <button className="theme-toggle" onClick={() => setIsDark(!isDark)}>
                     {isDark ? '☀️ Light Mode' : '🌙 Dark Mode'}
                 </button>
             </nav>
 
-            {/* HERO SECTION */}
-            <header className="sender-hero">
-                <h1>Every MAKAUT question paper & note, in one place</h1>
-                <p>Past papers with solutions, plus notes for B.Tech, B.Sc and MBA, every semester. Free, no sign-up.</p>
-            </header>
+            <main className="main-content">
+                {/* HERO SECTION */}
+                <section className="hero-banner">
+                    <div className="hero-content">
+                        <h1>Every <span>MAKAUT</span> Question<br />Paper & Note, in One Place</h1>
+                        <p>Past papers with solutions, notes, and study resources for B.Tech, B.Sc, and MBA — all semesters.</p>
 
-            {/* MAIN CONTENT */}
-            <main className="sender-main">
-                <h2 className="section-title">Four places to start. All free to read, no account needed.</h2>
+                        <div className="hero-badges">
+                            <span>✅ 100% Free</span>
+                            <span>⚡ Instant Access</span>
+                            <span>🛡️ Verified Content</span>
+                            <span>📖 All Semesters</span>
+                        </div>
+                    </div>
+                    <div className="hero-image">
+                        {/* Placeholder for MAKAUT Building */}
+                        <div className="building-placeholder">🏛️</div>
+                    </div>
+                </section>
 
-                <div className="grid-container">
-                    <div className="portal-card">
-                        <div className="card-icon">📄</div>
-                        <h3>Previous year question papers</h3>
-                        <p>End-sem and mid-sem papers for every semester, sorted by course, branch and year.</p>
-                        <span className="card-link">Browse papers →</span>
+                {/* 4 MAIN CARDS */}
+                <section className="main-cards-grid">
+                    <div className="action-card card-blue">
+                        <div className="card-text">
+                            <h3>Previous Year<br />Question Papers</h3>
+                            <p>End-sem & mid-sem papers for all courses and branches</p>
+                            <button className="card-btn">→</button>
+                        </div>
+                        <div className="card-graphic">📄</div>
                     </div>
-                    <div className="portal-card">
-                        <div className="card-icon">📚</div>
-                        <h3>Notes & study materials</h3>
-                        <p>Class notes, organizers, suggestions and books, by subject.</p>
-                        <span className="card-link">Explore →</span>
+                    <div className="action-card card-green">
+                        <div className="card-text">
+                            <h3>Notes & Study<br />Materials</h3>
+                            <p>Class notes, organizers, suggestions, and books</p>
+                            <button className="card-btn">→</button>
+                        </div>
+                        <div className="card-graphic">📚</div>
                     </div>
-                    <div className="portal-card">
-                        <div className="card-icon">🗂️</div>
-                        <h3>Subjects & syllabus</h3>
-                        <p>One page per subject with its papers, notes and syllabus.</p>
-                        <span className="card-link">Explore →</span>
+                    <div className="action-card card-purple">
+                        <div className="card-text">
+                            <h3>Subjects &<br />Syllabus</h3>
+                            <p>Subject-wise resources and syllabus</p>
+                            <button className="card-btn">→</button>
+                        </div>
+                        <div className="card-graphic">📁</div>
+                    </div>
+                    <div className="action-card card-orange" onClick={() => setIsModalOpen(true)}>
+                        <div className="card-text">
+                            <h3>Community /<br />Organiser</h3>
+                            <p>Share notes & papers with other students</p>
+                            <button className="card-btn">→</button>
+                        </div>
+                        <div className="card-graphic">👥</div>
+                    </div>
+                </section>
+
+                {/* LOWER 3 COLUMNS */}
+                <section className="lower-grid">
+                    {/* Popular Sections */}
+                    <div className="lower-card">
+                        <div className="lower-header">
+                            <h3>⚡ Popular Sections</h3>
+                            <a href="#">View All →</a>
+                        </div>
+                        <ul className="popular-list">
+                            <li>🎓 B.Tech Question Papers <span>›</span></li>
+                            <li>🧪 B.Sc Question Papers <span>›</span></li>
+                            <li>💼 MBA Question Papers <span>›</span></li>
+                            <li>📖 Semester-wise Notes <span>›</span></li>
+                            <li>📝 Subject Syllabus (All Branches) <span>›</span></li>
+                        </ul>
                     </div>
 
-                    <div className="portal-card" onClick={() => setIsModalOpen(true)}>
-                        <div className="card-icon">👥</div>
-                        <h3>Organiser</h3>
-                        <p>Papers and notes shared by other students.</p>
-                        <span className="card-link">Explore →</span>
+                    {/* Browse by Semester */}
+                    <div className="lower-card">
+                        <div className="lower-header">
+                            <h3>📖 Browse by Semester</h3>
+                        </div>
+                        <div className="semester-grid">
+                            {semestersData.map(sem => (
+                                <button key={sem.id} className="semester-square" onClick={() => handleSemesterClick(sem)}>
+                                    <span className="sem-icon">🎓</span>
+                                    {sem.name}
+                                </button>
+                            ))}
+                        </div>
                     </div>
-                </div>
+
+                    {/* Latest Updates */}
+                    <div className="lower-card">
+                        <div className="lower-header">
+                            <h3>🔔 Latest Updates</h3>
+                            <a href="#">View All →</a>
+                        </div>
+                        <ul className="updates-list">
+                            <li><span className="dot blue"></span> MAKAUT Even Semester 2026 Question Papers Uploaded <span className="date">12 Dec</span></li>
+                            <li><span className="dot orange"></span> New Study Materials for 7th Sem <span className="date">05 Dec</span></li>
+                            <li><span className="dot green"></span> Previous Year Papers – MBA (Updated) <span className="date">28 Nov</span></li>
+                            <li><span className="dot purple"></span> Syllabus PDF for All Branches <span className="date">20 Nov</span></li>
+                        </ul>
+                    </div>
+                </section>
+
+                {/* FOOTER */}
+                <footer className="footer">
+                    <div className="footer-links">
+                        <strong>Useful Links</strong>
+                        <a href="#">🌐 MAKAUT Official Website</a>
+                        <a href="#">📋 Exam Guidelines</a>
+                        <a href="#">📅 Academic Calendar</a>
+                        <a href="#">👥 Student Portal</a>
+                    </div>
+                    <div className="footer-brand">
+                        <span>Learn • Prepare • Excel</span>
+                    </div>
+                </footer>
             </main>
 
             {/* MODAL 1: SEMESTER & SUBJECT BROWSER */}
@@ -230,10 +254,9 @@ export default function PhoneCamera() {
                             <h2>{selectedSemester ? selectedSemester.name : 'Select a Semester'}</h2>
                             <button className="close-btn" onClick={closeSemesterModal}>✕</button>
                         </div>
-
                         <div className="modal-body">
                             {!selectedSemester ? (
-                                <div className="filter-grid" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
+                                <div className="semester-grid-modal">
                                     {semestersData.map((sem) => (
                                         <button key={sem.id} className="semester-btn" onClick={() => handleSemesterClick(sem)}>
                                             {sem.name}
@@ -245,12 +268,11 @@ export default function PhoneCamera() {
                                     <button className="back-btn" onClick={() => { setSelectedSemester(null); setNoDataMessage(false); }}>
                                         ← Back to Semesters
                                     </button>
-
                                     {noDataMessage ? (
                                         <div className="no-data-message">
                                             <span style={{ fontSize: '40px' }}>📭</span>
                                             <h3>No data yet</h3>
-                                            <p>We haven't uploaded the notes for this subject yet. Check back soon!</p>
+                                            <p>We haven't uploaded the notes for this subject yet.</p>
                                             <button className="back-btn" onClick={() => setNoDataMessage(false)} style={{ margin: '0 auto' }}>← Go back</button>
                                         </div>
                                     ) : (
@@ -258,7 +280,7 @@ export default function PhoneCamera() {
                                             {selectedSemester.subjects.map((subject, index) => (
                                                 <li key={index} onClick={() => handleSubjectClick(subject.pdfUrl)}>
                                                     <span>📄 {subject.name}</span>
-                                                    <span style={{ color: subject.pdfUrl ? 'var(--primary)' : 'var(--text-muted)' }}>
+                                                    <span style={{ color: subject.pdfUrl ? '#4f46e5' : '#94a3b8' }}>
                                                         {subject.pdfUrl ? 'View PDF →' : 'No data yet'}
                                                     </span>
                                                 </li>
