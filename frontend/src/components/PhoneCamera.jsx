@@ -72,8 +72,8 @@ export default function PhoneCamera() {
     }, [isDark]);
 
     // --- MODAL STATE ---
-    const [isModalOpen, setIsModalOpen] = useState(false); // Semester/Subject navigator
-    const [isSubjectsModalOpen, setIsSubjectsModalOpen] = useState(false); // ALL subjects list
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isSubjectsModalOpen, setIsSubjectsModalOpen] = useState(false);
     const [isPdfOpen, setIsPdfOpen] = useState(false);
     const [selectedSemester, setSelectedSemester] = useState(null);
     const [activePdfUrl, setActivePdfUrl] = useState('');
@@ -82,7 +82,7 @@ export default function PhoneCamera() {
     // --- URL HASH ROUTING LOGIC ---
     const location = useLocation();
     useEffect(() => {
-        if (location.hash === '#study-materials') {
+        if (location.hash === '#study-materials' || location.hash === '#semester-notes') {
             setIsModalOpen(true);
             setIsSubjectsModalOpen(false);
             setSelectedSemester(null);
@@ -136,7 +136,7 @@ export default function PhoneCamera() {
                     <a href="#" className="active">Home</a>
                     <a href="#">PYQs</a>
                     <a href="#study-materials">Study Materials</a>
-                    <a href="#subjects">Subjects</a> {/* <-- CHANGED THIS LINK */}
+                    <a href="#subjects">Subjects</a>
                     <a href="#">Community</a>
                 </div>
                 <button className="theme-toggle" onClick={() => setIsDark(!isDark)}>
@@ -144,7 +144,6 @@ export default function PhoneCamera() {
                 </button>
             </nav>
 
-            {/* MAIN CONTENT (Unchanged UI) */}
             <main className="main-content">
                 <section className="hero-banner">
                     <div className="hero-content">
@@ -167,7 +166,18 @@ export default function PhoneCamera() {
                 <section className="lower-grid">
                     <div className="lower-card">
                         <div className="lower-header"><h3>⚡ Popular Sections</h3><a href="#">View All →</a></div>
-                        <ul className="popular-list"><li>🎓 B.Tech Question Papers <span>›</span></li><li>🧪 B.Sc Question Papers <span>›</span></li><li>💼 MBA Question Papers <span>›</span></li><li>📖 Semester-wise Notes <span>›</span></li><li>📝 Subject Syllabus (All Branches) <span>›</span></li></ul>
+                        <ul className="popular-list">
+                            <li>🎓 B.Tech Question Papers <span>›</span></li>
+                            <li>🧪 B.Sc Question Papers <span>›</span></li>
+                            <li>💼 MBA Question Papers <span>›</span></li>
+
+                            {/* CHANGED THIS LINE */}
+                            <li onClick={() => { setSelectedSemester(null); setIsModalOpen(true); }}>
+                                📖 Semester-wise Notes <span>›</span>
+                            </li>
+
+                            <li>📝 Subject Syllabus (All Branches) <span>›</span></li>
+                        </ul>
                     </div>
                     <div className="lower-card">
                         <div className="lower-header"><h3>📖 Browse by Semester</h3></div>
@@ -189,7 +199,7 @@ export default function PhoneCamera() {
                 </footer>
             </main>
 
-            {/* MODAL 1: SEMESTER & SUBJECT BROWSER (Triggered by Study Materials) */}
+            {/* MODAL 1: SEMESTER & SUBJECT BROWSER */}
             {isModalOpen && (
                 <div className="modal-overlay" onClick={closeModals}>
                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -223,7 +233,7 @@ export default function PhoneCamera() {
                 </div>
             )}
 
-            {/* MODAL 3: ALL SUBJECTS LIST (Triggered by Subjects Nav Link) */}
+            {/* MODAL 3: ALL SUBJECTS LIST */}
             {isSubjectsModalOpen && (
                 <div className="modal-overlay" onClick={closeModals}>
                     <div className="modal-content" style={{ maxWidth: '800px' }} onClick={(e) => e.stopPropagation()}>
