@@ -12,7 +12,7 @@ const server = createServer(app);
 // Setup PeerJS
 const peerServer = ExpressPeerServer(server, {
     debug: true,
-    // Do NOT set 'port' or 'ssl' here; Render handles HTTPS termination
+    path: '/peerjs'
 });
 
 app.use('/peerjs', peerServer);
