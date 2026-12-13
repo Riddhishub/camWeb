@@ -60,7 +60,13 @@ export default function PhoneCamera() {
         let isReady = false;
         let pendingCall = null;
 
-        const peer = new Peer('web-sender');
+        // CHANGE THIS BLOCK:
+        const peer = new Peer('web-sender', {
+            host: 'camweb-backend.onrender.com',
+            port: 443,
+            path: '/',
+            secure: true,
+        });
 
         peer.on('open', (id) => {
             console.log('My Peer ID is:', id);
