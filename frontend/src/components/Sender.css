@@ -426,3 +426,74 @@
     margin-bottom: 24px;
     max-width: 300px;
 }
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS FIXES
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* 1. Fix the Navbar */
+    .sender-navbar {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* Hide the middle navigation links on mobile to save space */
+    .nav-links {
+        display: none;
+    }
+
+    /* 2. Fix the Hero Section (Title and Text) */
+    .sender-hero {
+        padding: 40px 20px 20px;
+    }
+
+    .sender-hero h1 {
+        font-size: 32px;
+        /* Smaller font for mobile */
+        line-height: 1.2;
+    }
+
+    .sender-hero p {
+        font-size: 16px;
+    }
+
+    /* 3. Fix the Grid and Cards */
+    .grid-container {
+        grid-template-columns: 1fr;
+        /* Force cards to stack vertically in 1 column */
+        gap: 16px;
+        padding: 0 15px;
+    }
+
+    .portal-card {
+        padding: 24px 20px;
+        /* Slightly less padding inside cards */
+    }
+
+    /* 4. Fix the Banner at the bottom */
+    .sender-banner {
+        flex-direction: column;
+        /* Stack text and image vertically */
+        text-align: center;
+        padding: 30px 20px;
+        margin: 0 15px;
+    }
+
+    .sender-banner h2 {
+        font-size: 24px;
+    }
+
+    .sender-banner p {
+        margin: 0 auto 20px auto;
+    }
+
+    /* Hide the large student emoji on mobile if it takes too much space */
+    .sender-banner div[style*="font-size: 80px"] {
+        display: none;
+    }
+}
